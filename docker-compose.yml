@@ -2,9 +2,9 @@ services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-fifa}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fifa}
-      POSTGRES_DB: ${POSTGRES_DB:-fifa}
+      POSTGRES_USER: ${POSTGRES_USER:-crud}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-crud}
+      POSTGRES_DB: ${POSTGRES_DB:-crud}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
@@ -19,8 +19,12 @@ services:
     build: .
     ports:
       - "8000:8000"
+    # Секреты (SECRET_KEY, YANDEX_*, REDIRECT_URI) берутся из .env
+    env_file:
+      - .env
     environment:
-      DATA_BASE: postgresql+asyncpg://${POSTGRES_USER:-fifa}:${POSTGRES_PASSWORD:-fifa}@db:5432/${POSTGRES_DB:-fifa}
+      # DATA_BASE указывает на контейнер db и переопределяет значение из .env
+      DATA_BASE: postgresql+asyncpg://${POSTGRES_USER:-crud}:${POSTGRES_PASSWORD:-crud}@db:5432/${POSTGRES_DB:-crud}
     depends_on:
       db:
         condition: service_healthy

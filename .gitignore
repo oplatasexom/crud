@@ -1,4 +1,18 @@
-venv
-.env
+# Python
+venv/
+.venv/
 __pycache__/
+*.pyc
 
+# Env / секреты
+.env
+.env.local
+
+# Frontend
+node_modules/
+frontend/dist/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
